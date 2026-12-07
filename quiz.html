@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Расчёт стоимости укладки плитки за 1 минуту — Плиточник.НСК</title>
+  <meta name="description" content="Ответьте на 5 вопросов — мастер перезвонит и назовёт стоимость укладки плитки в Новосибирске.">
+  <link rel="canonical" href="https://www.xn--h1aagabnceg1af5d.xn--p1ai/quiz.html">
+  <meta name="robots" content="index,follow">
+  <style>
+    :root{
+      --c-bg:#0e1013; --c-surface:#181c21; --c-line:rgba(255,255,255,.09);
+      --c-line-strong:rgba(255,255,255,.16); --c-text:#EFECE6; --c-muted:#A7AFB8;
+      --c-brass:#C9964C; --c-brass-lt:#E0B268; --c-terra:#C2683F;
+      --radius:18px; --radius-sm:12px; --container:760px;
+      --ff:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{background:var(--c-bg);color:var(--c-text);font-family:var(--ff);
+      -webkit-font-smoothing:antialiased;line-height:1.5}
+    a{color:inherit}
+    .wrap{max-width:var(--container);margin:0 auto;padding:0 18px 48px}
+    .top{display:flex;align-items:center;justify-content:space-between;
+      padding:16px 0;border-bottom:1px solid var(--c-line)}
+    .top a.back{color:var(--c-muted);text-decoration:none;font-size:14px}
+    .top a.back:hover{color:var(--c-text)}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.2px}
+    .brand span.dot{width:8px;height:8px;border-radius:50%;
+      background:linear-gradient(135deg,var(--c-brass-lt),var(--c-terra))}
+    h1{font-size:clamp(22px,4.6vw,30px);line-height:1.2;margin:26px 0 8px}
+    .sub{color:var(--c-muted);margin:0 0 22px;font-size:15px}
+    .card{background:var(--c-surface);border:1px solid var(--c-line);
+      border-radius:var(--radius);padding:22px}
+    .progress{height:6px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-bottom:18px}
+    .progress > i{display:block;height:100%;width:0;
+      background:linear-gradient(90deg,var(--c-brass-lt),var(--c-terra));
+      transition:width .35s cubic-bezier(.22,.61,.36,1)}
+    .step{display:none}
+    .step.active{display:block;animation:fade .25s ease}
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .q{font-size:19px;font-weight:600;margin:0 0 14px}
+    .opts{display:grid;gap:10px}
+    .opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+      padding:14px 16px;background:rgba(255,255,255,.03);color:var(--c-text);
+      border:1px solid var(--c-line-strong);border-radius:var(--radius-sm);
+      font:inherit;font-size:15px;cursor:pointer;transition:border-color .2s,background .2s}
+    .opt:hover{border-color:var(--c-brass);background:rgba(201,150,76,.08)}
+    .opt.sel{border-color:var(--c-brass);background:rgba(201,150,76,.14)}
+    .row{display:grid;gap:12px;margin-top:6px}
+    label.f{display:block;font-size:13px;color:var(--c-muted);margin-bottom:6px}
+    input[type=text],input[type=tel],select{width:100%;padding:13px 14px;font:inherit;font-size:15px;
+      color:var(--c-text);background:rgba(255,255,255,.04);border:1px solid var(--c-line-strong);
+      border-radius:var(--radius-sm);outline:none}
+    input:focus,select:focus{border-color:var(--c-brass)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:14px 20px;border-radius:var(--radius-sm);border:1px solid transparent;
+      font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;
+      transition:transform .15s,box-shadow .2s}
+    .btn-primary{background:linear-gradient(135deg,var(--c-brass-lt),var(--c-brass) 55%,var(--c-terra));
+      color:#1A1208;box-shadow:0 10px 30px -14px rgba(201,150,76,.75)}
+    .btn-primary:hover{transform:translateY(-1px)}
+    .btn-light{background:rgba(255,255,255,.04);border-color:var(--c-line-strong);color:var(--c-text)}
+    .actions{display:flex;gap:10px;margin-top:16px}
+    .actions .btn{flex:1}
+    .consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13px;color:var(--c-muted)}
+    .consent input{margin-top:3px}
+    .err{color:#ff9b8a;font-size:13px;margin-top:10px;display:none}
+    .hint{color:var(--c-muted);font-size:13px;margin-top:10px}
+    .done{text-align:center;padding:18px 6px}
+    .done .ico{font-size:40px;line-height:1}
+    .done h2{margin:10px 0 6px;font-size:22px}
+    .done p{color:var(--c-muted);margin:0 0 18px}
+    .foot{margin-top:22px;color:var(--c-muted);font-size:13px;text-align:center}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="dot"></span> Плиточник.НСК</div>
+    <a class="back" href="index.html">← На главную</a>
+  </div>
+
+  <h1>Рассчитайте стоимость укладки плитки</h1>
+  <p class="sub">5 вопросов, займёт меньше минуты. Мастер перезвонит и назовёт цену.</p>
+
+  <div class="card">
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+    <form id="quiz" novalidate>
+      <!-- 1 -->
+      <div class="step active" data-step="1">
+        <p class="q">Что нужно сделать?</p>
+        <div class="opts" data-field="work">
+          <button type="button" class="opt" data-value="Укладка плитки">Укладка плитки</button>
+          <button type="button" class="opt" data-value="Санузел под ключ">Санузел под ключ</button>
+          <button type="button" class="opt" data-value="Ремонт / другое">Ремонт, другое</button>
+        </div>
+      </div>
+      <!-- 2 -->
+      <div class="step" data-step="2">
+        <p class="q">Какое помещение?</p>
+        <div class="opts" data-field="room">
+          <button type="button" class="opt" data-value="Ванная">Ванная</button>
+          <button type="button" class="opt" data-value="Кухня">Кухня</button>
+          <button type="button" class="opt" data-value="Коридор">Коридор / прихожая</button>
+          <button type="button" class="opt" data-value="Другое">Другое</button>
+        </div>
+      </div>
+      <!-- 3 -->
+      <div class="step" data-step="3">
+        <p class="q">Примерная площадь укладки</p>
+        <div class="opts" data-field="area">
+          <button type="button" class="opt" data-value="до 5 м²">До 5 м²</button>
+          <button type="button" class="opt" data-value="5–15 м²">5–15 м²</button>
+          <button type="button" class="opt" data-value="15–30 м²">15–30 м²</button>
+          <button type="button" class="opt" data-value="более 30 м²">Больше 30 м²</button>
+        </div>
+      </div>
+      <!-- 4 -->
+      <div class="step" data-step="4">
+        <p class="q">Какая плитка?</p>
+        <div class="opts" data-field="tile">
+          <button type="button" class="opt" data-value="Керамическая">Керамическая</button>
+          <button type="button" class="opt" data-value="Керамогранит">Керамогранит</button>
+          <button type="button" class="opt" data-value="Мозаика">Мозаика</button>
+          <button type="button" class="opt" data-value="Пока не выбрал">Пока не выбрал(а)</button>
+        </div>
+      </div>
+      <!-- 5 -->
+      <div class="step" data-step="5">
+        <p class="q">Район</p>
+        <div class="row">
+          <select id="district" aria-label="Район">
+            <option value="">Выберите район</option>
+            <option>Дзержинский</option><option>Железнодорожный</option>
+            <option>Заельцовский</option><option>Калининский</option>
+            <option>Кировский</option><option>Ленинский</option>
+            <option>Октябрьский</option><option>Первомайский</option>
+            <option>Советский</option><option>Центральный</option>
+            <option>Кудряшовский</option><option>Краснообск</option>
+            <option>Обь</option><option>Бердск</option><option>Кольцово</option>
+          </select>
+        </div>
+      </div>
+      <!-- 6 -->
+      <div class="step" data-step="6">
+        <p class="q">Куда перезвонить?</p>
+        <div class="row">
+          <div>
+            <label class="f" for="name">Имя</label>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Как к вам обращаться">
+          </div>
+          <div>
+            <label class="f" for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+          </div>
+        </div>
+        <label class="consent">
+          <input type="checkbox" id="consent">
+          <span>Согласен(на) на обработку персональных данных —
+            <a href="consent.html" target="_blank" rel="noopener">согласие</a>,
+            <a href="privacy.html" target="_blank" rel="noopener">политика</a>.</span>
+        </label>
+        <p class="err" id="err"></p>
+      </div>
+
+      <div class="actions" id="nav">
+        <button type="button" class="btn btn-light" id="back" hidden>Назад</button>
+        <button type="button" class="btn btn-primary" id="next" disabled>Далее</button>
+      </div>
+      <p class="hint" id="hint">Выберите вариант, чтобы продолжить</p>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <div class="ico">✅</div>
+      <h2>Заявка отправлена</h2>
+      <p>Мастер перезвонит с 9:00 до 18:00 (Пн–Сб) и назовёт стоимость.</p>
+      <a class="btn btn-primary" href="tel:+79538877793">📞 Позвонить сейчас</a>
+      <p class="hint" style="margin-top:14px">Хотите быстрее — напишите в MAX:
+        <a href="https://max.ru/id5410093294_bot" target="_blank" rel="noopener">наш чат-бот</a>.</p>
+    </div>
+  </div>
+
+  <p class="foot">Плиточник.НСК · Новосибирск · Пн–Сб 9:00–18:00 · +7 (953) 887-77-93</p>
+</div>
+
+<script>
+(function () {
+  var API = 'https://xn--l1aib.xn--h1aagabnceg1af5d.xn--p1ai:8443/api/order';
+  var TOTAL = 6;
+  var answers = { work: '', room: '', area: '', tile: '', district: '' };
+  var step = 1;
+
+  var bar = document.getElementById('bar');
+  var next = document.getElementById('next');
+  var back = document.getElementById('back');
+  var hint = document.getElementById('hint');
+  var err = document.getElementById('err');
+  var nav = document.getElementById('nav');
+  var form = document.getElementById('quiz');
+  var done = document.getElementById('done');
+
+  function steps() { return document.querySelectorAll('.step'); }
+  function cur() { return document.querySelector('.step[data-step="' + step + '"]'); }
+
+  function render() {
+    steps().forEach(function (s) { s.classList.toggle('active', Number(s.dataset.step) === step); });
+    bar.style.width = Math.round((step - 1) / (TOTAL - 1) * 100) + '%';
+    back.hidden = step === 1;
+    next.textContent = step === TOTAL ? 'Отправить заявку' : 'Далее';
+    if (step === TOTAL) next.disabled = false; else checkStep();
+    hint.style.display = step === TOTAL ? 'none' : 'block';
+    if (step === TOTAL) hint.style.display = 'none';
+    err.style.display = 'none';
+  }
+
+  function checkStep() {
+    var s = cur();
+    if (!s) return;
+    var field = s.querySelector('.opts');
+    if (field) {
+      var f = field.dataset.field;
+      next.disabled = !answers[f];
+    } else if (step === 5) {
+      next.disabled = !document.getElementById('district').value;
+    } else {
+      next.disabled = false;
+    }
+  }
+
+  document.querySelectorAll('.opts').forEach(function (group) {
+    group.addEventListener('click', function (e) {
+      var btn = e.target.closest('.opt');
+      if (!btn) return;
+      group.querySelectorAll('.opt').forEach(function (b) { b.classList.remove('sel'); });
+      btn.classList.add('sel');
+      answers[group.dataset.field] = btn.dataset.value;
+      next.disabled = false;
+    });
+  });
+
+  document.getElementById('district').addEventListener('change', function () {
+    answers.district = this.value;
+    checkStep();
+  });
+
+  back.addEventListener('click', function () { if (step > 1) { step--; render(); } });
+
+  next.addEventListener('click', function () {
+    if (step < TOTAL) { step++; render(); return; }
+
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var consent = document.getElementById('consent').checked;
+    var digits = phone.replace(/\D/g, '');
+
+    function fail(msg) { err.textContent = msg; err.style.display = 'block'; }
+
+    if (name.length < 2) return fail('Напишите имя');
+    if (digits.length < 10) return fail('Проверьте номер телефона');
+    if (!consent) return fail('Нужно согласие на обработку данных');
+
+    next.disabled = true; next.textContent = 'Отправляем…';
+    var payload = {
+      name: name,
+      phone: phone,
+      district: answers.district,
+      room: answers.room,
+      tile: answers.tile,
+      area: answers.area,
+      comment: 'Заявка из квиза: ' + answers.work + '; согласие получено',
+      consent: true
+    };
+
+    fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function () {
+      form.hidden = true; nav.hidden = true; hint.hidden = true;
+      done.hidden = false;
+      if (window.ymCounterId && window.ym) { window.ym(window.ymCounterId, 'reachGoal', 'quiz_lead'); }
+    }).catch(function () {
+      next.disabled = false; next.textContent = 'Отправить заявку';
+      fail('Не отправилось. Проверьте связь или позвоните: +7 (953) 887-77-93');
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
